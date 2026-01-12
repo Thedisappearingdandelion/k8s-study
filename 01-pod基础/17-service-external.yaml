@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Endpoints
+metadata:
+  labels:
+    app: nginx-svc-external
+  name: nginx-svc-external # service 和 endpoint 的名称要一致
+  namespace: default
+subsets:
+  - addresses:
+      - ip: 182.92.186.8 #外网
+    ports:
+      - name: http
+        port: 80
+        protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-svc-external # service 和 endpoint 的名称要一致
+  namespace: default
+spec:
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+  type: ClusterIP

@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: nginx
+  name: nginx
+spec:
+  revisionHistoryLimit: 3  # 保留的历史修订版本数量
+  selector:
+    matchLabels:
+      app: nginx  # 标签选择器，确保匹配到正确的Pod模板
+  template:
+    metadata:
+      labels:
+        app: nginx  # Pod的标签
+    spec:
+      containers:
+        - image: nginx:latest
+          imagePullPolicy: IfNotPresent
+          name: nginx
+      restartPolicy: Always
+      nodeSelector:  # 指定节点选择器（选择特定的节点）
+        disktype: ssd  # 只在具有“disktype: ssd”标签的节点上运行

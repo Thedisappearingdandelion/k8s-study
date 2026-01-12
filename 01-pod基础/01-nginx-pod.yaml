@@ -1,0 +1,27 @@
+apiVersion: v1 # 必选，指定该对象的API版本，通常是v1，用于Pod、Service等对象
+kind: Pod # 必选，资源类型，这里表示一个Pod对象
+metadata:
+  name: nginx # 必选，Pod的名称，唯一标识Pod
+  labels: # 标签是Key/Value键值对，用于组织、选择Pod
+    app: nginx # app标签，用于标识Pod属于哪个应用
+    tier: frontend # tier标签，用于标识Pod在应用中的层级，例如：前端、后端等
+  namespace: default # 必选，Pod所在的命名空间，默认是default，可以创建不同的命名空间来隔离资源
+  annotations: # 注解用于存储非标识性的元数据
+    app: nginx # 注解，可以包含更多的非标识性信息，便于管理和跟踪
+spec:
+  containers: # 定义Pod中包含的容器
+    - name: nginx # 必选，容器的名称，通常用于标识容器
+      image: nginx:latest # 必选，容器使用的镜像，这里使用的是nginx的最新镜像
+      imagePullPolicy: IfNotPresent # 可选，定义容器镜像拉取策略，IfNotPresent表示如果本地已有该镜像，则不再拉取
+      command: # 可选，覆盖容器的默认命令
+        - /bin/sh
+        - -c
+        - nginx -g "daemon off;" # nginx的启动命令，指定以前台模式启动nginx
+      workingDir: /usr/share/nginx/html # 可选，容器的工作目录，nginx将从该目录提供静态文件
+      ports: # 定义容器暴露的端口
+        - name: http # 可选，端口的名称，可以用于引用
+          containerPort: 80 # 必选，容器内部的端口号，nginx监听的端口
+          protocol: TCP # 必选，协议类型，默认是TCP
+      env: # 环境变量，可以在容器启动时传递配置
+        - name: TZ # 可选，定义时区环境变量
+          value: Asia/Shanghai # 设置时区为上海

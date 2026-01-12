@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      lifecycle:
+        postStart: #容器创建过程中执行
+          exec:
+            command:
+              - /bin/sh
+              - -c
+              - echo "hello world" >> /start.txt
+        preStop: #容器终止之前执行
+          exec:
+            command:
+              - /bin/sh
+              - -c
+              - echo "goodbye world" >> /stop.txt
+      ports:
+        - containerPort: 80

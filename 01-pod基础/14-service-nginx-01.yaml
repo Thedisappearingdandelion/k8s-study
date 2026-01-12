@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  template:
+    metadata:
+      name: nginx
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+      restartPolicy: Always
+  selector:
+    matchLabels:
+      app: nginx
+---
+# 定义Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  selector:
+    app: nginx # 选择pod
+  ports:
+    - name: http # Service端口的名称
+      port: 8080 # service 端口
+      targetPort: 80 # pod 容器端口
+      protocol: TCP # UDP TCP SCTP default: TCP
+      nodePort: 30080 #node 节点端口 固定在 30000-32767 之间
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 443
+      nodePort: 30443
+  type: NodePort # Service 类型
